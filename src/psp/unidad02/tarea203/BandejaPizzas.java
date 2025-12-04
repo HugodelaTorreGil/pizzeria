@@ -2,7 +2,7 @@ package psp.unidad02.tarea203;
 
 public class BandejaPizzas {
 
-    public int numPizzas;
+    private int numPizzas;
 
     public synchronized void depositarPizza(){
         numPizzas++;
@@ -19,4 +19,16 @@ public class BandejaPizzas {
     public synchronized int getNumPizzas(){
         return numPizzas;
     }
+
+    private boolean abierta = true;
+
+    public synchronized boolean isAbierta(){
+        return abierta;
+    }
+
+    public synchronized void cerrar(){
+        abierta = false;
+    }
+
+
 }

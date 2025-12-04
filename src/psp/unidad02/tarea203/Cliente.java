@@ -1,6 +1,5 @@
 package psp.unidad02.tarea203;
 
-import java.util.Random;
 import java.util.concurrent.ThreadLocalRandom;
 
 public class Cliente implements Runnable{
@@ -22,18 +21,23 @@ public class Cliente implements Runnable{
             System.out.println("Cliente " + id + " entrando en la tienda.");
 
             if(bandejaPizzas.tomarPizza() == false){
-                System.out.println("El cliente " + id + " se va a dar un paseo");
-
-            }else{
+                if(contadorPizzasCogidas > 0){
+                    paseoComido(contadorPizzasCogidas);
+                }else{
+                    paseoSinComer(contadorPizzasCogidas);
+                }
+            }else {
                 contadorPizzasCogidas++;
                 System.out.println("Cliente " + id + " toma pizza " + contadorPizzasCogidas);
+                if(contadorPizzasCogidas > 0){
+                    if (contadorPizzasCogidas == 5){
+                        System.out.println("Cliente " + id + " ha terminado, se va a su casa");
+                        break;
+                    }else{
+                        paseoComido(contadorPizzasCogidas);
+                    }
+                }
             }
-                  
-            paseoSinComer(contadorPizzasCogidas);
-            paseoComido(contadorPizzasCogidas);
-
-
-
 
         }
     }

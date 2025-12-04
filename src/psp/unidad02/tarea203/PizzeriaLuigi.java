@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class PizzeriaLuigi {
-    static void main(String[] args){
+    public static void main(String[] args){
 
         //Si el usuario no ha introducido valores, se ponen por defecto: numPizzeros = 2 y numClientes = 5
         int numPizzeros = 2;
@@ -22,6 +22,7 @@ public class PizzeriaLuigi {
 
             }catch(NumberFormatException e){
                 System.err.println("Error: Los valores introducidos deben de ser enteros positivos");
+                return;
             }
         }
 
@@ -32,7 +33,7 @@ public class PizzeriaLuigi {
         List<Thread> hilosClientes = new ArrayList<>();
 
         //Creo tantos pizzeros como me indique el usuario
-        for(int i = 0; i == numPizzeros; i++){
+        for(int i = 1; i < numPizzeros; i++){
             Pizzero pizzero = new Pizzero(i, bandejaPizzas);
             Thread thread = new Thread(pizzero, "Pizzero-" + i);
             hilosPizzeros.add(thread);
@@ -40,11 +41,36 @@ public class PizzeriaLuigi {
         }
 
         //Creo tantos clientes como me indique el usuario
-        for(int i = 0; i == numClientes; i++){
+        for(int i = 1; i < numClientes; i++){
             Cliente cliente = new Cliente(i, bandejaPizzas);
-            Thread thread = new Thread(cliente, "Cliente-" + cliente);
+            Thread thread = new Thread(cliente, "Cliente-" + i);
             hilosClientes.add(thread);
             thread.start();
         }
+
+        for(Thread thread : hilosClientes){
+            try{
+                thread.join();
+            }catch(InterruptedException e){
+                Thread.currentThread().interrupt();
+                System.err.println("El hilo principal fue interrumpido esperando a los clientes");
+                return;
+            }
+        }
+
+        System.out.println("Todos los clientes han comido, cerrando la pizzeria");
+        bandejaPizzas.cerrar();
+
+        for(Thread thread : hilosPizzeros){
+            try{
+                thread.join();
+            }catch(InterruptedException e){
+                Thread.currentThread().interrupt();
+                System.err.println("El hilo principal fue interrumpido esperando a los pizzeros");
+            }
+        }
+
+        System.out.println("Pizzería Luigi cerraza");
+
     }
 }

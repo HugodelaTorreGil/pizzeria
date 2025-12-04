@@ -1,8 +1,6 @@
 package psp.unidad02.tarea203;
 
-import java.sql.Time;
-import java.util.List;
-import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class Pizzero implements Runnable{
 
@@ -18,7 +16,7 @@ public class Pizzero implements Runnable{
     public void run() {
         System.out.println("Pizzero " + id + " iniciado.");
 
-        while(true){
+        while(bandejaPizzas.isAbierta()){
             System.out.println("Pizzero " + id + " empieza a hacer una pizza.");
 
             int tiempo = creacionPizzas();
@@ -28,11 +26,12 @@ public class Pizzero implements Runnable{
 
             System.out.println("Pizzero " + id + " ha terminado una pizza y la ha depositado. Número de pizzas en bandeja: " + bandejaPizzas.getNumPizzas());
         }
+
+        System.out.println("El pizzero " + id + " ha terminado su jornada laboral, se va a casa con su familia");
     }
 
     private int creacionPizzas(){
-        Random random = new Random();
-        int tiempoCreacion = random.nextInt(5,10);
+        int tiempoCreacion = ThreadLocalRandom.current().nextInt(5,11);
         return tiempoCreacion;
     }
 
